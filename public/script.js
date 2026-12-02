@@ -12,6 +12,10 @@ let websocket = new WebSocket(url);
 
 websocket.onmessage = (event) => {
    //Define what the websocket does when it gets a message
+   const msg = JSON.parse(event.data);
+   if  (msg.type === "click") {
+      other_click(document.getElementById(msg.id));
+   }
 };
 
 
