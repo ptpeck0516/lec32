@@ -16,6 +16,18 @@ function broadcastStatus() {
 //It is used to check/update the number of devices with a websocket connection
 //  open to the server
 //Finish it
+    let players = 0;
+    websocket.clients.forEach((client) => {
+        if (client.readyState === 1) {
+            players++;
+        }
+    });
+    const msg = JSON.stringify({type: "status", players: players});
+    websocket.clients.forEach((client) => {
+        if (client.readyState === 1) {
+            client.send(msg);
+        }
+    });
 }
 
 websocket.on('connection', (socket) => {
