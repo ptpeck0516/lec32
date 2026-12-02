@@ -16,7 +16,7 @@ websocket.onmessage = (event) => {
    if  (msg.type === "click") {
       other_click(document.getElementById(msg.id));
    } else if (msg.type === "status") {
-      if(msg.players > 2){
+      if(msg.players >= 2){
       game_area.classList.remove("game");
       output.textContent = "";
       } else {
