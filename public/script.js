@@ -1,4 +1,5 @@
 //Create a "url" variable for our site's url
+let url = (location.protocol === "https:" ? "wss://" : "ws://") + location.host;
 var output = document.getElementById("message");
 var l_b = document.getElementById("l_b");
 var r_b = document.getElementById("r_b");

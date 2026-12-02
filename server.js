@@ -42,6 +42,7 @@ websocket.on('connection', (socket) => {
             }
         })
     })
+    socket.on('close', broadcastStatus);
 });
 
 server.listen(process.env.PORT || 3000, function() {
