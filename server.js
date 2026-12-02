@@ -8,6 +8,8 @@ const web_files = express.static("public");
 app.use(web_files);
 
 //Create server for site and websockets here
+const server = http.createServer(app);
+const websocket = new WebSocketServer({ server });
 
 function broadcastStatus() {
 //This function is called on a routine basis
