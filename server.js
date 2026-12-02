@@ -33,6 +33,15 @@ function broadcastStatus() {
 websocket.on('connection', (socket) => {
     //Create a function to control how the server handles each websocket
     //  connecting client
+    broadcastStatus();
+    socket.on('message', (data) => {
+        // Foward the message from any client to all other clients.
+        websocket.clients.forEach((client) => {
+            if (client !== socket && client.readyState === 1) {
+                client.send(data.toString());
+            }
+        })
+    })
 });
 
 server.listen(process.env.PORT || 3000, function() {
