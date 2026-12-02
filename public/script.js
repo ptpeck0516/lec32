@@ -15,6 +15,14 @@ websocket.onmessage = (event) => {
    const msg = JSON.parse(event.data);
    if  (msg.type === "click") {
       other_click(document.getElementById(msg.id));
+   } else if (msg.type === "status") {
+      if(msg.players > 2){
+      game_area.classList.remove("game");
+      output.textContent = "";
+      } else {
+         game_area.classList.add("game");
+         output.textContent = "waiting...";
+      }
    }
 };
 
