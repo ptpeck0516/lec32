@@ -41,6 +41,9 @@ function user_click(b_id, curr_player=true){
    //Only make a change if no other change is in progress,
    //    or if the site is not properly connected
    //INCOMPLETE- add conditional check
+   if (change_seen || !(websocket.readyState === websocket.OPEN)) {
+      return;
+   }
    change_seen = true;
    let class_choice = curr_player == true ? "clicked" : "opp_clicked";
 
@@ -50,6 +53,7 @@ function user_click(b_id, curr_player=true){
       //If the game is not always multiplayer, modify the conditional to only
       //    run this report-to-socket statement when it is a PvP game
       //INCOMPLETE- send Websocket message
+      websocket.send(JSON.stringify({type: "click", id: b_id.id}));
    }
    setTimeout(() => click_done(b_id, class_choice), 2000);
 }
